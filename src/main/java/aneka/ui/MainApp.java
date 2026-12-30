@@ -57,20 +57,9 @@ public class MainApp extends Application {
         HBox barisPelanggan = new HBox(10, new Label("Pelanggan:"), cbPelanggan, btnPelangganBaru);
         barisPelanggan.setAlignment(Pos.CENTER_LEFT);
 
-        ComboBox<LayananCetak> cbLayanan = new ComboBox<>(FXCollections.observableArrayList(toko.getDaftarLayanan()));
-        ComboBox<UkuranKertas> cbUkuran = new ComboBox<>(FXCollections.observableArrayList(toko.getDaftarUkuran()));
-        ComboBox<JenisWarna> cbWarna = new ComboBox<>(FXCollections.observableArrayList(toko.getDaftarWarna()));
-        cbLayanan.getSelectionModel().selectFirst();
-        cbUkuran.getSelectionModel().selectFirst();
-        cbWarna.getSelectionModel().selectFirst();
-        Spinner<Integer> spJumlah = new Spinner<>(1, 10000, 1);
-        spJumlah.setEditable(true);
-        spJumlah.setPrefWidth(100);
-        Button btnTambah = new Button("Tambah Item");
-
-        HBox barisItem = new HBox(10, new Label("Layanan:"), cbLayanan, new Label("Ukuran:"), cbUkuran,
-                new Label("Warna:"), cbWarna, new Label("Jumlah:"), spJumlah, btnTambah);
-        barisItem.setAlignment(Pos.CENTER_LEFT);
+        Button btnTambah = new Button("+ Tambah Pesanan");
+        btnTambah.setOnAction(e -> dialogTambahItem());
+        HBox barisItem = new HBox(btnTambah);
 
         TableView<ItemPesanan> tvItem = new TableView<>(itemBaru);
         tvItem.getColumns().add(kolom("Layanan", 150, (ItemPesanan i) -> i.getLayanan().getNama()));
@@ -88,16 +77,6 @@ public class MainApp extends Application {
         HBox barisBawah = new HBox(15, btnHapus, lblTotalBaru, btnSimpan);
         barisBawah.setAlignment(Pos.CENTER_RIGHT);
 
-        btnTambah.setOnAction(e -> {
-            try {
-                spJumlah.increment(0); // commit nilai yang diketik
-                itemBaru.add(new ItemPesanan(cbLayanan.getValue(), cbUkuran.getValue(),
-                        cbWarna.getValue(), spJumlah.getValue()));
-                updateTotalBaru();
-            } catch (Exception ex) {
-                error(ex.getMessage());
-            }
-        });
         btnHapus.setOnAction(e -> {
             ItemPesanan sel = tvItem.getSelectionModel().getSelectedItem();
             if (sel != null) { itemBaru.remove(sel); updateTotalBaru(); }
@@ -123,6 +102,85 @@ public class MainApp extends Application {
         double total = 0;
         for (ItemPesanan i : itemBaru) total += i.hitungSubtotal();
         lblTotalBaru.setText("Total: " + rupiah(total));
+    }
+
+    private void dialogTambahItem() {
+        ComboBox<LayananCetak> cbLayanan = new ComboBox<>(FXCollections.observableArrayList(toko.getDaftarLayanan()));
+        ComboBox<String> cbUkuran = new ComboBox<>();
+        ComboBox<JenisWarna> cbWarna = new ComboBox<>(FXCollections.observableArrayList(toko.getDaftarWarna()));
+        TextField tfPanjang = new TextField();
+        TextField tfLebar = new TextField();
+        Spinner<Integer> spJumlah = new Spinner<>(1, 10000, 1);
+        spJumlah.setEditable(true);
+        Label lblPanjang = new Label();
+        Label lblLebar = new Label();
+
+        // pilihan ukuran & warna menyesuaikan layanan
+        cbLayanan.setOnAction(e -> {
+            boolean banner = cbLayanan.getValue().getNama().equals("Banner");
+            if (banner) cbUkuran.getItems().setAll("1 x 1 m", "2 x 1 m", "3 x 1 m", "Custom");
+            else cbUkuran.getItems().setAll("A4", "F4", "A3", "Custom");
+            cbUkuran.getSelectionModel().selectFirst();
+            lblPanjang.setText(banner ? "Panjang (m):" : "Panjang (cm):");
+            lblLebar.setText(banner ? "Lebar (m):" : "Lebar (cm):");
+            cbWarna.getSelectionModel().selectFirst();
+            cbWarna.setDisable(banner); // banner selalu full color
+        });
+        cbLayanan.getSelectionModel().selectFirst();
+        cbLayanan.getOnAction().handle(null);
+
+        tfPanjang.disableProperty().bind(cbUkuran.valueProperty().isNotEqualTo("Custom"));
+        tfLebar.disableProperty().bind(tfPanjang.disableProperty());
+
+        GridPane g = new GridPane();
+        g.setHgap(10);
+        g.setVgap(10);
+        g.setPadding(new Insets(15));
+        g.addRow(0, new Label("Layanan:"), cbLayanan);
+        g.addRow(1, new Label("Ukuran:"), cbUkuran);
+        g.addRow(2, lblPanjang, tfPanjang);
+        g.addRow(3, lblLebar, tfLebar);
+        g.addRow(4, new Label("Warna:"), cbWarna);
+        g.addRow(5, new Label("Jumlah:"), spJumlah);
+
+        Dialog<ButtonType> dlg = new Dialog<>();
+        dlg.setTitle("Tambah Pesanan");
+        dlg.getDialogPane().setContent(g);
+        dlg.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // cek input saat OK ditekan; kalau salah, popup tetap terbuka
+        dlg.getDialogPane().lookupButton(ButtonType.OK).addEventFilter(javafx.event.ActionEvent.ACTION, ev -> {
+            try {
+                spJumlah.increment(0);
+                boolean banner = cbLayanan.getValue().getNama().equals("Banner");
+                String nama = cbUkuran.getValue();
+                double pengali;
+                if (nama.equals("Custom")) {
+                    double p = Double.parseDouble(tfPanjang.getText().trim().replace(',', '.'));
+                    double l = Double.parseDouble(tfLebar.getText().trim().replace(',', '.'));
+                    if (!(p > 0 && l > 0)) throw new IllegalArgumentException("Ukuran harus lebih dari 0");
+                    nama = tfPanjang.getText().trim() + " x " + tfLebar.getText().trim() + (banner ? " m" : " cm");
+                    pengali = banner ? p * l : (p * l) / (21.0 * 29.7); // banner per m2, kertas dibanding A4
+                } else if (banner) {
+                    pengali = Double.parseDouble(nama.split(" ")[0]); // lebarnya 1 m
+                } else {
+                    pengali = 1;
+                    for (UkuranKertas u : toko.getDaftarUkuran())
+                        if (u.getNama().equals(nama)) pengali = u.getPengali();
+                }
+                JenisWarna warna = banner ? new JenisWarna("Full Color", 0) : cbWarna.getValue();
+                itemBaru.add(new ItemPesanan(cbLayanan.getValue(), new UkuranKertas(nama, pengali),
+                        warna, spJumlah.getValue()));
+                updateTotalBaru();
+            } catch (NumberFormatException nfe) {
+                error("Panjang, lebar, dan jumlah harus berupa angka");
+                ev.consume();
+            } catch (Exception ex) {
+                error(ex.getMessage());
+                ev.consume();
+            }
+        });
+        dlg.showAndWait();
     }
 
     private void dialogPelangganBaru() {

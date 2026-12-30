@@ -23,6 +23,7 @@ public class LayananToko {
         daftarLayanan.add(new LayananCetak("Fotokopi", 300));
         daftarLayanan.add(new LayananCetak("Print", 500));
         daftarLayanan.add(new LayananCetak("Jilid", 5000));
+        daftarLayanan.add(new LayananCetak("Banner", 25000));
         daftarUkuran.add(new UkuranKertas("A4", 1.0));
         daftarUkuran.add(new UkuranKertas("F4", 1.2));
         daftarUkuran.add(new UkuranKertas("A3", 2.0));
