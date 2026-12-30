@@ -1,0 +1,133 @@
+/* Tema Aneka Galery Printing - token dari desain Figma
+   teks #1f1f26 | muted #737585 | border #d9d9e0 | primer #2661e5 | latar #f6f7f9 | aktif #e8f0ff */
+
+.root {
+    -fx-font-family: "Inter", "Segoe UI", "Helvetica Neue", "Arial";
+    -fx-font-size: 13px;
+    -fx-text-fill: #1f1f26;
+    -fx-background-color: #f6f7f9;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.label { -fx-text-fill: #1f1f26; }
+.muted { -fx-text-fill: #737585; -fx-font-size: 12px; }
+.bold  { -fx-font-weight: bold; }
+
+/* ---------- Kerangka ---------- */
+.sidebar { -fx-background-color: white; -fx-border-color: #d9d9e0; -fx-border-width: 0 1 0 0; -fx-padding: 20; }
+.logo-box { -fx-background-color: #1f1f26; -fx-background-radius: 8; -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36; }
+.logo-text { -fx-font-size: 14px; -fx-font-weight: bold; }
+.nav-item { -fx-background-color: transparent; -fx-background-radius: 6; -fx-padding: 10 12; -fx-alignment: center-left;
+            -fx-font-size: 14px; -fx-font-weight: normal; -fx-text-fill: #1f1f26; -fx-cursor: hand; }
+.nav-item:hover { -fx-background-color: #f6f7f9; }
+.nav-item.active { -fx-background-color: #e8f0ff; -fx-text-fill: #2661e5; -fx-font-weight: bold; }
+.avatar { -fx-background-color: #dedee5; -fx-background-radius: 16; -fx-min-width: 32; -fx-min-height: 32; -fx-max-width: 32; -fx-max-height: 32; }
+.user-name { -fx-font-size: 13px; -fx-font-weight: 500; }
+.link-keluar { -fx-background-color: transparent; -fx-padding: 0; -fx-text-fill: #737585; -fx-font-size: 12px; -fx-cursor: hand; }
+.link-keluar:hover { -fx-text-fill: #2661e5; }
+
+.topbar { -fx-background-color: white; -fx-border-color: #d9d9e0; -fx-border-width: 0 0 1 0; -fx-padding: 0 32; -fx-min-height: 64; -fx-pref-height: 64; }
+.page-title { -fx-font-size: 20px; -fx-font-weight: bold; }
+.role-label { -fx-font-size: 13px; -fx-text-fill: #737585; }
+.content-scroll { -fx-background-color: #f6f7f9; -fx-background: #f6f7f9; -fx-padding: 0; }
+.content-scroll > .viewport { -fx-background-color: #f6f7f9; }
+.content { -fx-padding: 32; -fx-background-color: #f6f7f9; }
+
+/* ---------- Kartu ---------- */
+.card { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #d9d9e0; -fx-border-radius: 10; -fx-padding: 20; }
+.card-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+.card.disabled { -fx-opacity: 0.55; }
+.field-label { -fx-font-size: 12px; -fx-text-fill: #737585; }
+.summary-key { -fx-text-fill: #737585; -fx-font-size: 13px; }
+.summary-val { -fx-font-size: 13px; }
+.total-big { -fx-font-size: 16px; -fx-font-weight: bold; }
+.stat-value { -fx-font-size: 24px; -fx-font-weight: bold; }
+.divider { -fx-background-color: #d9d9e0; -fx-min-height: 1; -fx-pref-height: 1; -fx-max-height: 1; }
+.hint { -fx-text-fill: #737585; -fx-font-size: 12px; }
+
+/* ---------- Input ---------- */
+.text-field, .password-field, .combo-box-base, .spinner {
+    -fx-background-color: white; -fx-background-radius: 6; -fx-border-color: #d9d9e0; -fx-border-radius: 6;
+    -fx-padding: 0; -fx-pref-height: 40; -fx-min-height: 40; -fx-font-size: 14px; }
+.text-field, .password-field { -fx-padding: 0 12; -fx-prompt-text-fill: #a2a2b1; }
+.text-field:focused, .password-field:focused, .combo-box-base:focused, .spinner:focused { -fx-border-color: #2661e5; }
+.text-field:disabled, .password-field:disabled { -fx-background-color: #fafafb; -fx-opacity: 0.8; }
+.combo-box { -fx-font-size: 14px; }
+.combo-box .list-cell { -fx-padding: 0 12; -fx-text-fill: #1f1f26; -fx-background-color: transparent; -fx-alignment: center-left; }
+.combo-box .list-cell:empty { -fx-text-fill: #a2a2b1; }
+.combo-box-base .arrow-button { -fx-background-color: transparent; -fx-padding: 0 12 0 0; }
+.combo-box-base .arrow { -fx-background-color: #737585; -fx-padding: 2.5 3.5 2.5 3.5; -fx-shape: "M 0 0 L 4 4 L 8 0 Z"; }
+.combo-box-popup > .list-view { -fx-background-color: white; -fx-border-color: #d9d9e0; -fx-background-radius: 6; -fx-border-radius: 6; -fx-effect: dropshadow(gaussian, rgba(31,31,38,0.12), 12, 0, 0, 4); }
+.combo-box-popup > .list-view .list-cell { -fx-padding: 10 12; -fx-text-fill: #1f1f26; }
+.combo-box-popup > .list-view .list-cell:filled:hover, .combo-box-popup > .list-view .list-cell:filled:selected { -fx-background-color: #e8f0ff; -fx-text-fill: #2661e5; }
+.spinner .text-field { -fx-border-width: 0; -fx-background-color: transparent; }
+.date-picker { -fx-pref-height: 40; }
+.date-picker .text-field { -fx-border-width: 0; -fx-background-color: transparent; -fx-background-radius: 6; -fx-padding: 0 0 0 12; }
+.date-picker .arrow-button { -fx-background-color: transparent; }
+.date-picker-popup { -fx-background-color: white; -fx-border-color: #d9d9e0; -fx-background-radius: 8; -fx-border-radius: 8; }
+
+/* ---------- Tombol ---------- */
+.btn-primary, .btn-secondary, .btn-green, .btn-danger {
+    -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 18; -fx-min-height: 40; -fx-pref-height: 40;
+    -fx-font-size: 14px; -fx-cursor: hand; }
+.btn-primary { -fx-background-color: #2661e5; -fx-text-fill: white; }
+.btn-primary:hover { -fx-background-color: #1d51c7; }
+.btn-primary:disabled { -fx-background-color: #2661e5; -fx-opacity: 0.45; }
+.btn-secondary { -fx-background-color: white; -fx-border-color: #d9d9e0; -fx-text-fill: #1f1f26; }
+.btn-secondary:hover { -fx-background-color: #f6f7f9; }
+.btn-secondary:disabled { -fx-opacity: 0.5; }
+.btn-green { -fx-background-color: #22a559; -fx-text-fill: white; }
+.btn-green:hover { -fx-background-color: #1c8f4c; }
+.btn-danger { -fx-background-color: white; -fx-border-color: #d9d9e0; -fx-text-fill: #d33a3a; }
+.btn-small { -fx-min-height: 28; -fx-pref-height: 28; -fx-padding: 0 12; -fx-font-size: 12px; }
+.link { -fx-background-color: transparent; -fx-text-fill: #2661e5; -fx-padding: 0; -fx-font-size: 13px; -fx-cursor: hand; }
+.link:hover { -fx-underline: true; }
+
+/* ---------- Kartu metode pembayaran (radio) ---------- */
+.radio-card { -fx-background-color: white; -fx-background-radius: 6; -fx-border-color: #d9d9e0; -fx-border-radius: 6;
+              -fx-padding: 0 16; -fx-min-height: 42; -fx-alignment: center-left; -fx-cursor: hand; -fx-spacing: 10; }
+.radio-card.selected { -fx-background-color: #e8f0ff; -fx-border-color: #2661e5; }
+.radio-dot-off { -fx-background-color: white; -fx-border-color: #737585; -fx-border-width: 1.5; -fx-background-radius: 7; -fx-border-radius: 7; -fx-min-width: 14; -fx-min-height: 14; -fx-max-width: 14; -fx-max-height: 14; }
+.radio-dot-on  { -fx-background-color: #2661e5; -fx-background-radius: 7; -fx-min-width: 14; -fx-min-height: 14; -fx-max-width: 14; -fx-max-height: 14; }
+.qris-box { -fx-background-color: #f6f7f9; -fx-border-color: #d9d9e0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-min-width: 150; -fx-min-height: 150; -fx-max-width: 150; -fx-max-height: 150; -fx-alignment: center; }
+
+/* ---------- Pill status ---------- */
+.pill { -fx-background-radius: 20; -fx-padding: 3 10; -fx-font-size: 12px; -fx-font-weight: 500; -fx-text-fill: #1a1a1a; }
+.pill-belum { -fx-background-color: #ffebc8; }
+.pill-selesai { -fx-background-color: #d3f0da; }
+.pill-batal { -fx-background-color: #fbd9d9; }
+.pill-proses { -fx-background-color: #dbe7ff; }
+
+/* ---------- Tabel ---------- */
+.table-view { -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #d9d9e0; -fx-border-radius: 8; -fx-padding: 0; -fx-fixed-cell-size: 40; }
+.table-view .column-header-background { -fx-background-color: #f6f7f9; -fx-background-radius: 8 8 0 0; -fx-pref-height: 34; -fx-min-height: 34; -fx-max-height: 34; }
+.table-view .column-header { -fx-background-color: transparent; -fx-size: 34; -fx-border-width: 0; }
+.table-view .column-header .label { -fx-text-fill: #737585; -fx-font-size: 12px; -fx-font-weight: 500; -fx-alignment: center-left; -fx-padding: 0 0 0 6; }
+.table-view .filler { -fx-background-color: transparent; }
+.table-view .column-header, .table-view .filler, .table-view .column-drag-header { -fx-border-color: transparent; }
+.table-row-cell { -fx-background-color: white; -fx-border-color: #e9e9ee; -fx-border-width: 0 0 1 0; -fx-table-cell-border-color: transparent; }
+.table-row-cell:selected { -fx-background-color: #e8f0ff; }
+.table-row-cell:selected .text, .table-row-cell:selected .table-cell { -fx-text-fill: #1f1f26; }
+.table-cell { -fx-padding: 0 0 0 6; -fx-alignment: center-left; -fx-font-size: 13px; -fx-text-fill: #1f1f26; -fx-border-width: 0; }
+.table-view .placeholder .label { -fx-text-fill: #737585; }
+.table-view .scroll-bar:horizontal { -fx-pref-height: 0; -fx-opacity: 0; }
+
+/* ---------- Grafik batang & balon pesan ---------- */
+.bar { -fx-background-color: #2661e5; -fx-background-radius: 4; }
+.bar-label { -fx-text-fill: #737585; -fx-font-size: 11px; }
+.bubble { -fx-background-color: #e8f0ff; -fx-background-radius: 10; -fx-padding: 14; }
+
+/* ---------- Dialog ---------- */
+.dialog-pane { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #d9d9e0; -fx-border-radius: 10; }
+.dialog-pane > .content.label { -fx-padding: 8 4 0 4; -fx-font-size: 13px; -fx-text-fill: #737585; }
+.dialog-pane > .header-panel { -fx-background-color: transparent; }
+.dialog-pane > .header-panel .label { -fx-font-size: 16px; -fx-font-weight: bold; }
+.dialog-pane > .button-bar > .container > .button { -fx-background-radius: 6; -fx-border-radius: 6; -fx-min-height: 36; -fx-background-color: white; -fx-border-color: #d9d9e0; -fx-padding: 0 18; -fx-cursor: hand; }
+.dialog-pane > .button-bar > .container > .button:default { -fx-background-color: #2661e5; -fx-text-fill: white; -fx-border-color: #2661e5; }
+.dialog-pane > .graphic-container { -fx-padding: 0; }
+.dialog-pane > .graphic-container .image-view { -fx-opacity: 0; -fx-fit-width: 0; }
+
+/* ---------- Login ---------- */
+.login-card { -fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #d9d9e0; -fx-border-radius: 14; -fx-padding: 32; -fx-max-width: 420; -fx-min-width: 420; }
+.login-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.error-text { -fx-text-fill: #d33a3a; -fx-font-size: 12px; }
