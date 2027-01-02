@@ -109,7 +109,7 @@ class KonfirmasiView {
                 Ui.garis(), Ui.baris("Total", total));
         kartuItem.setSpacing(12);
 
-        VBox kiri = new VBox(16, kartuInfo, kartuItem);
+        VBox kiri = new VBox(16, kartuInfo, kartuItem, Berkas.kartu(p));
 
         // ----- Pembayaran -----
         VBox kartuBayar;

@@ -72,17 +72,23 @@ class LaporanView {
 
         // ---- metode pembayaran ----
         List<String[]> metode = new ArrayList<>();
+        double masuk = 0;
         for (MetodeBayar m : MetodeBayar.values()) {
             long n = list.stream().filter(p -> p.getMetode() == m).count();
             double tot = list.stream().filter(p -> p.getMetode() == m)
-                    .mapToDouble(p -> m == MetodeBayar.CASH ? p.hitungTotal() : p.getPembayaran().getTerbayar()).sum();
+                    .mapToDouble(p -> aneka.model.CaraBayar.dari(m).pendapatan(p)).sum();
+            masuk += tot;
             metode.add(new String[]{m.toString(), String.valueOf(n), Ui.rupiah(tot)});
         }
         TableView<String[]> t2 = Ui.tabel(FXCollections.observableArrayList(metode), "Tidak ada data",
                 Ui.<String[]>kolom("Metode", 70, a -> a[0]),
                 Ui.<String[]>kolom("Jumlah", 70, a -> a[1]),
                 Ui.<String[]>kolom("Total", 110, a -> a[2]));
-        VBox kartuMetode = Ui.kartu("2. Metode Pembayaran", t2);
+        String totalPesanan = "Total nilai pesanan (" + list.size() + " pesanan): "
+                + Ui.rupiah(list.stream().mapToDouble(Pesanan::hitungTotal).sum());
+        String totalMasuk = "Total pendapatan: " + Ui.rupiah(masuk);
+        laporan.getChildren().add(Ui.label(totalPesanan, "bold"));
+        VBox kartuMetode = Ui.kartu("2. Metode Pembayaran", t2, Ui.label(totalMasuk, "bold"));
         kartuMetode.setSpacing(12);
 
         Button pdf = Ui.lebar(Ui.primer("Unduh PDF"));
@@ -92,6 +98,9 @@ class LaporanView {
         panelKanan.getChildren().addAll(kartuMetode, kartuEkspor);
 
         teksLaporan = susunTeks(periode, list, metode);
+        teksLaporan.add("");
+        teksLaporan.add(totalPesanan);
+        teksLaporan.add(totalMasuk);
         pdf.setOnAction(e -> unduhPdf(dari, sampai));
         cetak.setOnAction(e -> cetak());
     }
@@ -116,7 +125,7 @@ class LaporanView {
         t.add("3. REKAP INVOICE");
         t.add(String.format("%-10s %-12s %-8s %-14s %-12s", "Invoice", "Tanggal", "Metode", "Total", "Status Lunas"));
         for (Pesanan p : list) {
-            String lunas = p.getMetode() == MetodeBayar.QRIS ? p.getPembayaran().getStatus() : "-";
+            String lunas = aneka.model.CaraBayar.dari(p.getMetode()).statusLunas(p);
             t.add(String.format("%-10s %-12s %-8s %-14s %-12s", "INV-" + String.format("%03d", p.getId()),
                     Ui.tanggal(p.getTanggal()), p.getMetode(), Ui.rupiah(p.hitungTotal()), lunas));
         }
@@ -142,7 +151,18 @@ class LaporanView {
         PrinterJob job = PrinterJob.createPrinterJob();
         if (job == null) { Ui.error("Printer tidak tersedia"); return; }
         if (job.showPrintDialog(laporan.getScene().getWindow())) {
-            if (job.printPage(laporan)) job.endJob();
+            // cetak teks laporan (sama dengan PDF), dibagi per halaman
+            double tinggi = job.getJobSettings().getPageLayout().getPrintableHeight();
+            int perHalaman = Math.max(1, (int) (tinggi / 13));
+            boolean berhasil = true;
+            for (int i = 0; berhasil && i < teksLaporan.size(); i += perHalaman) {
+                javafx.scene.text.Text halaman = new javafx.scene.text.Text(String.join("\n",
+                        teksLaporan.subList(i, Math.min(i + perHalaman, teksLaporan.size()))));
+                halaman.setFont(javafx.scene.text.Font.font("Courier New", 9));
+                halaman.setTextOrigin(javafx.geometry.VPos.TOP);
+                berhasil = job.printPage(halaman);
+            }
+            if (berhasil) job.endJob();
             else Ui.error("Pencetakan gagal");
         }
     }

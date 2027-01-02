@@ -1,7 +1,7 @@
 package aneka.model;
 
 public enum StatusPesanan {
-    DITERIMA("Diterima"),
+    DITERIMA("Belum"),
     DIPROSES("Diproses"),
     SELESAI("Selesai"),
     DIBATALKAN("Dibatalkan");

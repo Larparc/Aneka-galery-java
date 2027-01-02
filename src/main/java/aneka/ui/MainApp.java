@@ -24,7 +24,7 @@ public class MainApp extends Application {
     // kunci menu
     static final String BUAT = "Buat Pesanan", RIWAYAT = "Riwayat Pesanan", KONFIRMASI = "Konfirmasi Pembayaran",
             KARYAWAN = "Kelola Karyawan", LAYANAN = "Kelola Layanan", PENDAPATAN = "Pantau Pendapatan",
-            LAPORAN = "Laporan Penjualan", HUBUNGI = "Hubungi";
+            LAPORAN = "Laporan Penjualan", HUBUNGI = "Hubungi", PROFIL = "Profil Saya";
 
     final LayananToko toko = LayananToko.muat();
     Akun akun;
@@ -105,7 +105,7 @@ public class MainApp extends Application {
         switch (r) {
             case PELANGGAN: return new String[]{BUAT, RIWAYAT, HUBUNGI};
             case KARYAWAN:  return new String[]{RIWAYAT, BUAT, KONFIRMASI, HUBUNGI};
-            default:        return new String[]{RIWAYAT, BUAT, KONFIRMASI, KARYAWAN, LAYANAN, PENDAPATAN, LAPORAN, HUBUNGI};
+            default:        return new String[]{RIWAYAT, BUAT, KONFIRMASI, KARYAWAN, LAYANAN, PENDAPATAN, LAPORAN, HUBUNGI, PROFIL};
         }
     }
 
@@ -186,7 +186,8 @@ public class MainApp extends Application {
             if (k.equals(navKey)) b.getStyleClass().add("active");
         });
         lblJudul.setText(judul);
-        VBox wrap = new VBox(isi);
+        VBox wrap = new VBox(16, isi);
+        if (HUBUNGI.equals(navKey) && isStaf()) wrap.getChildren().add(LogWhatsApp.kartu());
         wrap.getStyleClass().add("content");
         area.setContent(wrap);
         area.setVvalue(0);
@@ -202,6 +203,7 @@ public class MainApp extends Application {
             case PENDAPATAN: new PendapatanView(this).tampil(); break;
             case LAPORAN:    new LaporanView(this).tampil(); break;
             case HUBUNGI:    new HubungiView(this).tampil(); break;
+            case PROFIL:     new ProfilView(this).tampil(); break;
             default: throw new IllegalArgumentException(key);
         }
     }
@@ -218,7 +220,10 @@ public class MainApp extends Application {
         if (digit.startsWith("0")) digit = "62" + digit.substring(1);
         if (digit.isEmpty()) { Ui.error("Nomor kontak belum diisi"); return; }
         String url = "https://wa.me/" + digit + "?text=" + URLEncoder.encode(pesan, StandardCharsets.UTF_8).replace("+", "%20");
-        if (host != null) host.showDocument(url);
+        if (host != null) {
+            host.showDocument(url);
+            LogWhatsApp.catat(akun.getId(), digit, pesan);
+        }
     }
 
     @Override

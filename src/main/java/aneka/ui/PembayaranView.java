@@ -79,9 +79,12 @@ class PembayaranView {
 
     private void simpan() {
         try {
+            java.io.File berkas = draft.berkas;
+            if (berkas == null || !berkas.isFile()) throw new IllegalArgumentException("File tidak ditemukan, pilih ulang filenya");
             Pelanggan pl = app.toko.cariAtauBuatPelanggan(draft.nama, draft.kontak);
             Pesanan p = app.toko.buatPesanan(pl, new java.util.ArrayList<>(draft.items), draft.metode);
             draft.kosongkan();
+            Berkas.simpan(p, berkas);
             Ui.info("Pesanan tersimpan", "Pesanan " + p.getKode() + " tersimpan.\nTotal: " + Ui.rupiah(p.hitungTotal())
                     + "\nMetode: " + p.getMetode());
             app.buka(MainApp.RIWAYAT);
